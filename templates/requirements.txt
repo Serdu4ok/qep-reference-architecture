@@ -1,7 +1,7 @@
 # Runtime + test-runner dependencies. Lower bounds are the oldest
 # versions this template targets; upper bounds stop the next major
 # release from being picked up silently.
-fastapi>=0.111.0,<1.0
+fastapi>=0.170.1,<1.0
 uvicorn[standard]>=0.29.0,<1.0
 httpx>=0.27.0,<1.0
 requests>=2.31.0,<3.0
