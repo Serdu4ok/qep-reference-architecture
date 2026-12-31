@@ -1,7 +1,7 @@
 """A long-running flow, tracked as a job: start it, then poll it."""
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import Any, Dict, List, Optional
 
 from pydantic import Field
@@ -10,7 +10,7 @@ from core.models.base_entity import BaseEntity
 from core.models.order import OrderLifecycleParams
 
 
-class JobStatus(str, Enum):
+class JobStatus(StrEnum):
     QUEUED = "queued"  # accepted, waiting for a concurrency slot
     RUNNING = "running"
     SUCCEEDED = "succeeded"

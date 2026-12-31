@@ -31,7 +31,8 @@ jobs = service.orders.run_batch(10)  # 10 orders, ~the time of one
 
 ### Local
 
-Three terminals, from this directory:
+Needs Python 3.11 or newer (CI tests 3.11 and 3.12). Three
+terminals, from this directory:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate

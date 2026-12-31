@@ -16,7 +16,8 @@ from demo_backend.tests.helpers import (
 
 
 def parse_ts(value: str) -> datetime:
-    # Python 3.10's fromisoformat doesn't accept a trailing "Z".
+    # Normalise a trailing "Z" so the helper doesn't depend on how
+    # each Python version parses ISO timestamps.
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 

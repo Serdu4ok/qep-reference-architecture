@@ -1,13 +1,13 @@
 """Request bodies, stored entities, and responses for the demo backend."""
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
 
-class OrderStatus(str, Enum):
+class OrderStatus(StrEnum):
     """
     Every state an order passes through. `*_REVIEW`, `*_RESERVING`,
     `INVOICING`, `PACKING`, and `OUT_FOR_DELIVERY` are in-progress states

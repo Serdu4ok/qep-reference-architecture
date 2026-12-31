@@ -22,7 +22,7 @@ All state is in memory and resets on restart.
 
 ## Run it
 
-From this directory:
+Needs Python 3.11 or newer. From this directory:
 
 ```bash
 pip install -r requirements-dev.txt

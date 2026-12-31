@@ -12,6 +12,9 @@ updates:
   # Python dependencies of the QEP reference implementation
   - package-ecosystem: pip
     directory: /templates
+    # Only raise a minimum when the newest release is outside the
+    # allowed range — keeps the template's lower bounds broad.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: monthly
     open-pull-requests-limit: 2
@@ -22,6 +25,7 @@ updates:
   # Python dependencies of the demo backend
   - package-ecosystem: pip
     directory: /demo_backend
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: monthly
     open-pull-requests-limit: 2
@@ -29,7 +33,7 @@ updates:
       python-deps:
         patterns: ["*"]
 
-  # Docker base images: stay on Python 3.12 (CI tests 3.10 and 3.12);
+  # Docker base images: stay on Python 3.12 (CI tests 3.11 and 3.12);
   # only take patch-level image updates automatically.
   - package-ecosystem: docker
     directory: /templates

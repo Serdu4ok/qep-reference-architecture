@@ -1,7 +1,7 @@
 """Steps 1–5: log in and set up a customer the order will belong to."""
 
 import asyncio
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from core.cache.auth_cache import AuthCache
@@ -30,7 +30,7 @@ def _expires_soon(session: dict) -> bool:
     expires_at = datetime.fromisoformat(
         session["expires_at"].replace("Z", "+00:00")
     )
-    remaining = expires_at - datetime.now(timezone.utc)
+    remaining = expires_at - datetime.now(UTC)
     return remaining.total_seconds() < TOKEN_REUSE_MARGIN_SECONDS
 
 

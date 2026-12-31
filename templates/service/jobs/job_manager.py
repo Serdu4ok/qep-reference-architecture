@@ -16,7 +16,7 @@ import os
 import time
 import uuid
 from collections.abc import Awaitable, Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from core.commands.pipeline import PipelineListener
 from core.exceptions import StepExecutionError
@@ -108,7 +108,7 @@ class JobManager:
         )
 
     def _now(self) -> datetime:
-        return datetime.fromtimestamp(self._clock(), tz=timezone.utc)
+        return datetime.fromtimestamp(self._clock(), tz=UTC)
 
     # ── public API ───────────────────────────────────────────────────
 

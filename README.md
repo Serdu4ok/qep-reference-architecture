@@ -63,6 +63,8 @@ the demo exists so you can reproduce these.
   choice costs, not just what it is.
 
 It assumes you can read Python and know how your backend's API works.
+The reference implementation needs Python 3.11 or newer; CI tests
+3.11 and 3.12.
 
 ## What's in scope — and what isn't
 
@@ -118,7 +120,8 @@ cd templates
 docker compose run --rm test
 ```
 
-Without Docker, from `templates/` (three terminals):
+Without Docker, from `templates/` (three terminals; needs Python 3.11
+or newer):
 
 ```bash
 pip install -r requirements-dev.txt
