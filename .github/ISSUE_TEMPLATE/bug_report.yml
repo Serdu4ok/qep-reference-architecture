@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in QEP doesn't work as the docs describe.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Security problems:** please don't use
+        this form — report them privately via the Security tab (see
+        SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options:
+        - templates/ (QEP Service, SDK, pipeline, API client)
+        - demo_backend/
+        - Docs (README, ADRs, diagrams, guides)
+        - CI / Docker / Makefile
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: |
+        Commands or code, e.g. `make test-integration`, or the SDK call
+        and the job id. Include `DEMO_PROFILE` / `DEMO_FAIL_STEP` if set.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output or job record
+      description: The error, traceback, or `GET /api/jobs/{id}` response.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g. macOS 15, Python 3.12, Docker 27, commit abc1234"

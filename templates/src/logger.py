@@ -1,0 +1,17 @@
+import logging
+import os
+
+
+def get_logger(name: str = "qep") -> logging.Logger:
+    logger = logging.getLogger(name)
+    if not logger.handlers:
+        level = os.environ.get("LOG_LEVEL", "INFO").upper()
+        handler = logging.StreamHandler()
+        handler.setFormatter(
+            logging.Formatter(
+                "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+            )
+        )
+        logger.addHandler(handler)
+        logger.setLevel(level)
+    return logger

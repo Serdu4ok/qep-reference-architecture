@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: templates
+
+jobs:
+  demo-backend:
+    name: Demo backend lint + tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    defaults:
+      run:
+        working-directory: demo_backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: demo_backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: make lint
+      - run: make test
+
+  lint-and-unit:
+    name: Lint + unit tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: templates/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: make lint
+      - run: make test-unit
+      # The real 16-step flow against the demo backend, in-process.
+      - run: make test-integration
+
+  live:
+    # Real servers, real HTTP: demo backend + QEP Service, both local to
+    # the runner — no third-party API, so this runs on every PR.
+    name: Live tests (demo backend + QEP Service)
+    needs: [demo-backend, lint-and-unit]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: templates/requirements*.txt
+      - run: pip install -r requirements.txt
+      - name: Start demo backend and QEP Service
+        run: |
+          (cd .. && DEMO_PROFILE=fast python -m demo_backend \
+            > templates/demo.log 2>&1 &)
+          python app.py > service.log 2>&1 &
+          for _ in $(seq 1 30); do
+            curl -sf http://localhost:8000/health \
+              && curl -sf http://localhost:5000/health_check && exit 0
+            sleep 1
+          done
+          cat demo.log service.log
+          exit 1
+      - run: make test-api
+      - name: Logs
+        if: always()
+        run: cat demo.log service.log

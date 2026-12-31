@@ -1,0 +1,13 @@
+# Runtime + test-runner dependencies. Lower bounds are the oldest
+# versions this template targets; upper bounds stop the next major
+# release from being picked up silently.
+fastapi>=0.111.0,<1.0
+uvicorn[standard]>=0.29.0,<1.0
+httpx>=0.27.0,<1.0
+requests>=2.31.0,<3.0
+pydantic>=2.7.0,<3.0
+python-dotenv>=1.0.0,<2.0
+cachetools>=5.3.0,<8.0
+faker>=25.0.0,<50.0
+pytest>=8.2.0,<10.0
+pytest-asyncio>=0.23.0,<2.0

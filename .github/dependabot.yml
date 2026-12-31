@@ -1,0 +1,46 @@
+# Dependabot: opens pull requests when dependencies have new versions
+# or security fixes. Every pull request runs through CI, so a breaking
+# update shows up as a failed check instead of a surprise.
+#
+# Minor and patch updates are grouped into one pull request per
+# ecosystem and folder, to keep the noise down. Security updates are
+# always opened separately and straight away, whatever the schedule.
+
+version: 2
+updates:
+  # Python dependencies of the QEP reference implementation
+  - package-ecosystem: pip
+    directory: /templates
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  # Python dependencies of the demo backend
+  - package-ecosystem: pip
+    directory: /demo_backend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  # Docker base images (python:3.12-slim)
+  - package-ecosystem: docker
+    directory: /templates
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: docker
+    directory: /demo_backend
+    schedule:
+      interval: monthly
+
+  # Actions used by .github/workflows/ci.yml
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

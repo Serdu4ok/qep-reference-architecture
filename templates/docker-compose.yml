@@ -1,0 +1,78 @@
+# Defaults come from config/.env.example; an optional .env.${ENV}
+# (e.g. .env.dev, .env.stage) next to this file overrides them.
+x-env-files: &env-files
+  - path: config/.env.example
+  - path: .env.${ENV:-dev}
+    required: false
+
+services:
+
+  # The system under test. Swap this for your own backend when you adopt
+  # the template — QEP only needs its URL (API_URL).
+  demo-backend:
+    build:
+      context: ../demo_backend
+    environment:
+      # fast ≈ 10 s per order, realistic ≈ 15 min, instant = no waiting
+      DEMO_PROFILE: ${DEMO_PROFILE:-fast}
+      DEMO_FAIL_STEP: ${DEMO_FAIL_STEP:-}
+      DEMO_FAIL_MODE: ${DEMO_FAIL_MODE:-once}
+    ports:
+      - "${DEMO_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  qep-service:
+    build:
+      context: .
+    env_file: *env-files
+    environment:
+      ENV: ${ENV:-dev}
+      ROOT_PATH: /app
+      RELOAD_APP: ${RELOAD_APP:-false}
+      API_URL: http://demo-backend:8000
+    ports:
+      - "${QEP_SERVICE_PORT:-5000}:5000"
+    depends_on:
+      demo-backend:
+        condition: service_healthy
+    volumes:
+      # Mount source for hot-reload during development.
+      # Remove this volume in production-like runs.
+      - .:/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health_check"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  test:
+    build:
+      context: .
+    env_file: *env-files
+    environment:
+      ENV: ${ENV:-dev}
+      ROOT_PATH: /app
+      API_URL: http://demo-backend:8000
+      QEP_SERVICE_URL: http://qep-service:5000
+      TEST_NAME: ${TEST_NAME:-}
+    depends_on:
+      qep-service:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    # $$ defers expansion to the container shell, so an empty TEST_NAME
+    # runs every test and a set one becomes `-k "<name>"`.
+    command:
+      - sh
+      - -c
+      - pytest tests/api/ -v $${TEST_NAME:+-k "$$TEST_NAME"}

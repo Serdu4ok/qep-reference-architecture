@@ -1,0 +1,16 @@
+# Tool configuration for the demo backend. Run tools from the repo
+# root (see Makefile), so `demo_backend` is importable as a package.
+
+[tool.ruff]
+line-length = 80
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["demo_backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

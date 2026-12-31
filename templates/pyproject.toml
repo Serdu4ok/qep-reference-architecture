@@ -1,0 +1,26 @@
+# Tool configuration only. templates/ is copy-and-adapt, not an
+# installable package — dependencies live in requirements*.txt so the
+# Dockerfile and `make install` share one source of truth.
+
+[tool.ruff]
+line-length = 80
+target-version = "py310"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = [
+    # Optional[X] / Dict[...] are kept in models for readability on 3.10.
+    "UP006", "UP007", "UP035", "UP045",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["api_client", "core", "service", "src", "tests"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = [
+    "live: needs a running QEP Service and network access",
+]
