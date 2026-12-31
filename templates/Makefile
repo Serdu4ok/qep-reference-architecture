@@ -49,7 +49,7 @@ test:
 
 # Offline unit tests — no network, no running QEP Service.
 test-unit:
-	pytest tests/core/ -v
+	pytest tests/unit/ -v
 
 # The real 16-step flow against the demo backend, in-process — still
 # offline, nothing to start. Skipped when ../demo_backend isn't there.

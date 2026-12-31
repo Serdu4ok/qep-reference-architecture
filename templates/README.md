@@ -358,7 +358,7 @@ here), and cleaning up the test data each run leaves behind.
 
 | Tier | Command | Needs | Covers |
 |---|---|---|---|
-| Unit — `tests/core/` | `make test-unit` | nothing | payloads, `ApiSupport` (`is_neg`, errors, via `httpx.MockTransport`), pipeline, polling, factories, caches, `JobManager`, QEP Service routes + SDK |
+| Unit — `tests/unit/` | `make test-unit` | nothing | payloads, `ApiSupport` (`is_neg`, errors, via `httpx.MockTransport`), pipeline, polling, factories, caches, `JobManager`, QEP Service routes + SDK |
 | Integration — `tests/integration/` | `make test-integration` | `../demo_backend` on disk | the full flow, slices, promotions, injected failures, resuming (after failures, mid-background-step, finished orders), `is_neg` 409s, concurrent flows, jobs running the real flow, login and catalog caching — in-process via `httpx.ASGITransport` |
 | Live — `tests/api/` (marker `live`) | `make test-api` | demo backend + QEP Service running | the SDK → QEP Service → backend path over real HTTP, job progress, and the batch-vs-single timing |
 

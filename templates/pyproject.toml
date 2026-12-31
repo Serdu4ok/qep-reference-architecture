@@ -18,6 +18,10 @@ ignore = [
 known-first-party = ["api_client", "core", "service", "src", "tests"]
 
 [tool.pytest.ini_options]
+# Put templates/ on the import path so `src`, `core`, `service`, ...
+# import the same way on every machine and CI runner, however pytest
+# is started and whether or not the tests/ __init__.py files exist.
+pythonpath = ["."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]

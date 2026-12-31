@@ -114,7 +114,7 @@ through its constructor. It provides:
   `{"status_code", "text"}` if it isn't JSON); network failures
   always raise.
 - `ApiSupport(transport=httpx.MockTransport(handler))` — runs the same
-  code offline; see `tests/core/test_api_support.py`.
+  code offline; see `tests/unit/test_api_support.py`.
 
 You should not need to change this file when adding a new endpoint —
 treat it as stable infrastructure and only call its public methods from

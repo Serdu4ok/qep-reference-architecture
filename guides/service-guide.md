@@ -4,7 +4,7 @@
 runs alongside the tests. It is **not** the product under test — it's a
 test-data/orchestration accelerator: routes expose HTTP endpoints that
 build test data and drive multi-step setup flows, using the
-[`api_client`](api-client-guide.md) layer under the hood.
+[`api_client`](./api-client-guide.md) layer under the hood.
 
 There are two sides to this module:
 
@@ -71,7 +71,7 @@ api_router.include_router(widget_routes.router, tags=['Widget'])
 
 `src/main_flow.py` defines `MainFlow`, which composes three parts: a
 `MainApi` as `self.api` (every area's API class, documented in the
-[api_client guide](api-client-guide.md)), flow objects
+[api_client guide](./api-client-guide.md)), flow objects
 (`self.xxx_flow`) and test-data factories (e.g. `self.order_factory`). Route handlers call methods on `MainFlow`, which combines
 factory-built data with `api_client` requests to actually create it via
 the backend's REST API.

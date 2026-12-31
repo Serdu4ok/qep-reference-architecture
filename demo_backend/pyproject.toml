@@ -13,4 +13,7 @@ ignore = ["UP006", "UP007", "UP035", "UP045"]
 known-first-party = ["demo_backend"]
 
 [tool.pytest.ini_options]
+# The repo root, so `demo_backend` imports as a package however
+# pytest is started.
+pythonpath = [".."]
 testpaths = ["tests"]
